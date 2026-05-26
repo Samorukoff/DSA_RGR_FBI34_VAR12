@@ -1,0 +1,192 @@
+﻿/* Минимальные стили — классический CSS */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Georgia, "Times New Roman", Times, serif;
+    font-size: 16px;
+    line-height: 1.5;
+    color: #222;
+    background: #f4f5f7;
+    padding-top: 20px;
+}
+
+.page {
+    max-width: 550px;
+    margin: 40px auto;
+    background: #fff;
+    border: 1px solid #e1e4e8;
+    border-radius: 4px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+    overflow: hidden;
+}
+
+header {
+    background: #2c3e50;
+    color: #fff;
+    padding: 20px 30px;
+}
+
+header h1 {
+    margin: 0 0 15px 0;
+    font-size: 1.6rem;
+    font-weight: normal;
+}
+
+nav a {
+    color: #cdd4db;
+    margin-right: 20px;
+    text-decoration: none;
+    font-size: 1.05rem;
+}
+
+nav a:hover {
+    color: #fff;
+}
+
+main {
+    padding: 30px;
+}
+
+h2 {
+    margin: 0 0 25px 0;
+    font-size: 1.4rem;
+    font-weight: bold;
+    color: #1a252f;
+    border-bottom: 1px solid #f0f0f0;
+    padding-bottom: 15px;
+}
+
+a {
+    color: #2c3e50;
+}
+
+.flash {
+    padding: 12px 20px;
+    margin: 0 0 20px 0;
+    border-radius: 4px;
+    border: 1px solid transparent;
+}
+
+.flash.success {
+    background: #e8f6e8;
+    border-color: #b8ddb8;
+    color: #1e4620;
+}
+
+.flash.error {
+    background: #fdeaea;
+    border-color: #e8b4b4;
+    color: #611a1a;
+}
+
+form label {
+    display: flex;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+form label span {
+    width: 120px;
+    font-weight: normal;
+    color: #222;
+    margin-right: 10px;
+}
+
+input[type="text"],
+input[type="password"],
+input[type="number"],
+input[type="date"],
+select {
+    flex: 1;
+    max-width: 400px;
+    padding: 8px 12px;
+    font-size: 1rem;
+    font-family: inherit;
+    border: 1px solid #ccc;
+    border-radius: 3px;
+    background: #fff;
+    outline: none;
+}
+
+input[type="text"]:focus,
+input[type="password"]:focus,
+input[type="number"]:focus,
+input[type="date"]:focus,
+select:focus {
+    border-color: #2c3e50;
+}
+
+button,
+.btn {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 10px 24px;
+    font-size: 1rem;
+    font-family: inherit;
+    color: #fff;
+    background: #2c3e50;
+    border: none;
+    border-radius: 3px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #1a252f;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+th,
+td {
+    border: 1px solid #e1e4e8;
+    padding: 12px 15px;
+    text-align: left;
+}
+
+th {
+    background: #f4f5f7;
+    font-weight: bold;
+    color: #222;
+}
+
+tr:nth-child(even) {
+    background: #fafbfc;
+}
+
+.income {
+    color: #1a6b2e;
+}
+
+.expense {
+    color: #9b1c1c;
+}
+
+.hint {
+    color: #555;
+    margin-bottom: 16px;
+}
+
+.link-block {
+    margin-top: 25px;
+}
+
+.currency-form {
+    margin-bottom: 20px;
+}
+
+.currency-form select {
+    max-width: 140px;
+}
+
+.empty {
+    color: #666;
+    font-style: italic;
+}

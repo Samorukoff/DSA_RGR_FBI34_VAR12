@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Операции{% endblock %}
+{% block content %}
+<h2>Операции</h2>
+
+<form method="get" class="currency-form">
+    <label>
+        <span>Валюта</span>
+        <select name="currency" onchange="this.form.submit()">
+            <option value="RUB" {% if currency == 'RUB' %}selected{% endif %}>RUB</option>
+            <option value="EUR" {% if currency == 'EUR' %}selected{% endif %}>EUR</option>
+            <option value="USD" {% if currency == 'USD' %}selected{% endif %}>USD</option>
+        </select>
+    </label>
+</form>
+
+{% if operations %}
+<table>
+    <thead>
+        <tr>
+            <th>Дата</th>
+            <th>Тип</th>
+            <th>Сумма ({{ currency }})</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for op in operations %}
+        <tr>
+            <td>{{ op.date }}</td>
+            <td class="{% if op.type_operation == 'доход' %}income{% else %}expense{% endif %}">
+                {{ op.type_operation }}
+            </td>
+            <td>{{ op.sum }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p class="empty">Нет операций. Добавьте категорию и операцию.</p>
+{% endif %}
+{% endblock %}

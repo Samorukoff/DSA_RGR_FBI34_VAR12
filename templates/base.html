@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Учёт финансов{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="page">
+        <header>
+            <h1>Учёт финансов</h1>
+            {% if session.get('user_id') %}
+            <nav>
+                <a href="{{ url_for('operations_page') }}">Операции</a>
+                <a href="{{ url_for('add_operation') }}">Добавить операцию</a>
+                <a href="{{ url_for('add_category_page') }}">Добавить категорию</a>
+            </nav>
+            {% endif %}
+        </header>
+
+        <main>
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% for category, message in messages %}
+                    <div class="flash {{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endwith %}
+
+            {% block content %}{% endblock %}
+        </main>
+    </div>
+</body>
+</html>
